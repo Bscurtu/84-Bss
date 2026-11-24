@@ -12,18 +12,25 @@ int print_lines(int fd, off_t offset)
     int readed;
     int wrote;
     off_t size_from;
+	int returned;
     char buffer[4096];
 
     if (set_lseek(fd, offset, &size_from) < 0)
         return (1);
     readed = 1;
     wrote = 0;
+	returned = 0;
     while (readed > 0)
     {
         readed = read(fd, buffer, 4096);
         wrote = 0;
         while (wrote < readed)
-            wrote = write(1, buffer, readed);
+        {
+ 			returned += write(1, buffer, readed);
+			if (returned < 0)
+				return (-1);
+			wrote += returned;
+		}
     }
     return (0);
 }

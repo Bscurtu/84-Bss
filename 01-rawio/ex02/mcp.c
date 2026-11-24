@@ -90,9 +90,9 @@ int check_stat(struct stat *from, struct stat *to)
         if (from->st_dev == to->st_dev && from->st_ino == to->st_ino)
         {
             write(2, "Input files are the same file or hardlinks\n", 44);
-            return (0);
+            return (1);
         }
-    return (1);
+    return (0);
 }
 
 int create_stat(int fd, struct stat *data)
@@ -112,7 +112,7 @@ int check_buffer(char **argv, int *argvPos, int *bufferSize)
         (*argvPos)++;
         if ((*bufferSize) = ef_atoi(argv[*argvPos]), *bufferSize < 1)
         {
-            write(1, "The buffer size must be a number greater than 0\n", 49);
+            write(2, "The buffer size must be a number greater than 0\n", 48);
             return (0);
         }
         (*argvPos)++;
@@ -121,7 +121,6 @@ int check_buffer(char **argv, int *argvPos, int *bufferSize)
         (*bufferSize) = 65536;
     return (1);
 }
-
 
 int check_inputs(int argc)
 {
@@ -150,9 +149,13 @@ int main(int argc, char **argv)
     struct stat from;
     struct stat to;
     char *buffer;
+	int hasto_unlink;
+	int return_value;
 
+	hasto_unlink = 1;
     bufferSize = -1;
     argvPos = 1;
+	return_value = 0;
     if (check_inputs(argc) == 0)
         return (1);
     if (check_buffer(argv, &argvPos, &bufferSize) == 0)
@@ -165,13 +168,24 @@ int main(int argc, char **argv)
 
     argvPos++;
     if (stat(argv[argvPos], &to) >= 0)
-        if (check_stat(&from, &to) == 0)
-            return (error_handler(strerror(errno)));
+        if (check_stat(&from, &to) == 1)
+            return (error_handler("Input files are the same file or hardlinks\n"));
 
     mode_t mode = from.st_mode & 07777;
-    writeFd = open(argv[argvPos], O_CREAT | O_WRONLY | O_TRUNC, mode);
-    if (writeFd < 0)
-        return (error_handler(strerror(errno)));
+    
+    if ((writeFd = open(argv[argvPos], O_WRONLY | O_TRUNC, mode)) < 0)
+	{
+		if (errno == ENOENT)
+		{
+			writeFd = open(argv[argvPos], O_CREAT | O_WRONLY | O_TRUNC, mode);
+			if (writeFd < 0)
+				return (error_handler(strerror(errno)));
+		}
+		else
+			return (error_handler(strerror(errno)));
+	}
+	else
+		hasto_unlink = 0;
 
     buffer = malloc(sizeof(char) * bufferSize + 1);
     if (!buffer)
@@ -180,10 +194,13 @@ int main(int argc, char **argv)
         close(writeFd);
         return (1);
     }
-    if (pasting(readFd, writeFd, buffer, bufferSize) == 1)
-        unlink(argv[argvPos]);
+    if (pasting(readFd, writeFd, buffer, bufferSize) == 1 && hasto_unlink == 1)
+    {
+		unlink(argv[argvPos]);
+		return_value = 1;
+	}
     close(readFd);
     close(writeFd);
     free(buffer);
-    return (0);
+    return (return_value);
 }

@@ -19,7 +19,6 @@ void print_error()
 	}
 }
 
-
 int main(int ac, char **av)
 {
     ssize_t n_lines;
@@ -56,6 +55,11 @@ int main(int ac, char **av)
         }
     }
     result = print_lines(fd, read_file(fd, n_lines));
+	if (result < 0)
+	{
+		print_error();
+		return (1);
+	}
     if (fd != 0)
         close(fd);
     return (result);

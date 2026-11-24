@@ -5,6 +5,7 @@
 #include <unistd.h>
 #include <stdio.h>
 #include <pwd.h>
+#include <stdbool.h>
 #include <string.h>
 #include <grp.h>
 #include <stdlib.h>
