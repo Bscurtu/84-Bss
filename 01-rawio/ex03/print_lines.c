@@ -26,7 +26,7 @@ int print_lines(int fd, off_t offset)
         wrote = 0;
         while (wrote < readed)
         {
- 			returned += write(1, buffer, readed);
+ 			returned += write(1, buffer + wrote, readed);
 			if (returned < 0)
 				return (-1);
 			wrote += returned;

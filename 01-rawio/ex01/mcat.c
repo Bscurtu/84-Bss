@@ -8,9 +8,7 @@ int	ef_strcmp(char *str1, char *str2)
 	while (*str1 && *str2)
 	{
 		if (*str1 != *str2)
-		{
-			return ((unsigned char) *str1 - (unsigned char) *str2);
-		}
+			break ;
 		str2++;
 		str1++;
 	}
@@ -38,18 +36,29 @@ void ef_error(int error, char *filename)
 
 int copy_fd(int fd, char *buffer, int buffer_size, int *returned, int *error)
 {
-    int n;
+    size_t n;
+	size_t wrote;
+	ssize_t return_value;
 
-    while ((n = read(fd, buffer, buffer_size)) > 0)
+    while ((return_value = read(fd, buffer, buffer_size)) > 0)
     {
-		if (write(1, buffer, n) != n)
+		wrote = 0;
+		if (return_value < 0)
+			break ;
+		n = return_value;
+		while (wrote < n)
 		{
-			*error = errno;
-			*returned = 1;
-			return (-1);
+			return_value = write(1, buffer + wrote, n - wrote);
+			if (return_value < 0)
+			{
+				*error = errno;
+				*returned = 1;
+				return (-1);
+			}
+			wrote += return_value;
 		}
 	}
-	if (n < 0)
+	if (return_value < 0)
 	{
 		*error = errno;
 		*returned = 1;
@@ -92,7 +101,8 @@ void ef_fileIteration(int index, int argc, char **argv, int *returned)
 int main(int argc, char **argv)
 {
 	int	index;
-	char buffer[100];
+	int buffer_size = 100;
+	char buffer[buffer_size];
 	int	returned;
 	int	readed;
 
@@ -103,7 +113,7 @@ int main(int argc, char **argv)
 		readed = 1;
 		while (readed > 0)
 		{
-			readed = read(0, buffer, 100);
+			readed = read(0, buffer, buffer_size);
 			if (readed > 0)
 				write(1, &buffer, readed);
 		}

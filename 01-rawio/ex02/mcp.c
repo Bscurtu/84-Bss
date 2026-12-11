@@ -10,24 +10,20 @@ int	ef_strcmp(char *str1, char *str2)
 	while (*str1 && *str2)
 	{
 		if (*str1 != *str2)
-		{
-			return ((int) *str1 - (int) *str2);
-		}
+			break ;
 		str2++;
 		str1++;
 	}
 	return ((int) *str1 - (int) *str2);
 }
 
-int	ef_atoi(char *ptr)
+ssize_t	ef_atoi(char *ptr)
 {
-	int	total;
+	ssize_t	total;
 
 	total = 0;
 	if (*ptr == '-')
-	{
 		return (-1);
-	}
 	while (*ptr >= '0' && *ptr <= '9')
 	{
 		total *= 10;
@@ -67,7 +63,7 @@ int pasting(int readFd, int writeFd, char *buffer, int bufferSize)
         if (readed > 0)
             while (pasted < readed)
             {
-                return_value = write(writeFd, buffer, readed);
+                return_value = write(writeFd, buffer + pasted, readed - pasted);
                 if (return_value < 0)
                 {
                     error(errno);
@@ -81,11 +77,6 @@ int pasting(int readFd, int writeFd, char *buffer, int bufferSize)
 
 int check_stat(struct stat *from, struct stat *to)
 {
-    /* This part is new to me */
-    /* Inode is the index number of a file */
-    /* The st_dev is the device or partition that this files is saved in */
-    /* We will create 2 structs, and use the stat function to fill the data, and then compare it to see if it matches*/
-    /* Comparing the specific data of the files and where are they*/
     if (from != NULL && to != NULL)
         if (from->st_dev == to->st_dev && from->st_ino == to->st_ino)
         {
@@ -172,7 +163,6 @@ int main(int argc, char **argv)
             return (error_handler("Input files are the same file or hardlinks\n"));
 
     mode_t mode = from.st_mode & 07777;
-    
     if ((writeFd = open(argv[argvPos], O_WRONLY | O_TRUNC, mode)) < 0)
 	{
 		if (errno == ENOENT)
