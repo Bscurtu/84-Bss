@@ -1,0 +1,4 @@
+#!/bin/sh
+# 84 Bss · test runner — ejecútalo desde cualquier punto del repositorio.
+DIR="$(cd "$(dirname "$0")" && pwd)"
+PYTHONPATH="$DIR${PYTHONPATH:+:$PYTHONPATH}" exec python3 -m runner "$@"

@@ -1,0 +1,6 @@
+traces/
+__pycache__/
+*.pyc
+*.pyo
+.vscode/
+*.o
