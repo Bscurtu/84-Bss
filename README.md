@@ -48,7 +48,7 @@ cd 01-rawio/ex01 && make
 
 I have recently added to this repository an automated verification suite in [`tests/`](./tests/README.md) (Python 3.8+, standard library only) that compiles with strict flags, checks for forbidden symbols via `nm`, diffs outputs against GNU reference utilities, and runs Valgrind (`--track-fds=yes`):
 
-> **Note on AI usage:** The automated test harness in `tests/` was scaffolded with AI assistance and then reviewed and extended with additional edge cases. All project implementations, notes, and benchmarks are written manually.
+> **Note on AI usage:** The automated test harness in `tests/` was scaffolded with AI assistance and then reviewed and extended with additional edge cases. All project implementations, notes, and benchmarks are written manually. Also the subjects where mostly created, translated and reviewed with use of AI.
 
 ```sh
 ./tests/run --list              # list projects and exercises
