@@ -10,7 +10,7 @@ Each module follows its specification in [`subject/en/`](./subject/en) (English)
 
 | # | Project | Phase | Key Concepts | Status |
 |---|---|---|---|---|
-| 01 | [`01-rawio`](./01-rawio) | 1 · POSIX | Syscalls (`open`, `read`, `write`, `lseek`, `lstat`), file descriptors, partial writes, `strace`, buffering | 🚧 Pending full test evalution |
+| 01 | [`01-rawio`](./01-rawio) | 1 · POSIX | Syscalls (`open`, `read`, `write`, `lseek`, `lstat`), file descriptors, partial writes, `strace`, buffering | ✅ Tested and ready |
 | 02 | [`02-procs`](./02-procs) | 1 · POSIX | `fork`, `execve`, `wait4`, `PATH` resolution, pipelines, signals (`sigaction`), process groups | 🚧 In progress (`ex00`–`ex02`) |
 | 03 | `03-psh` | 1 · POSIX | Full POSIX shell: parser, pipelines, redirections, signals, job control (`tcsetpgrp`) | ⏳ Planned |
 | 04 | `04-ring0` | 2 · Kernel | VM workflow, first LKM, module parameters, `/proc`, kernel oops analysis | ⏳ Planned |
@@ -28,7 +28,7 @@ Minimal reimplementations of classic Unix utilities in pure C **without `stdio.h
 - **`ex01` (`mcat`)**: Concatenates files and `stdin` (`-`) while properly handling partial writes and `EINTR`.
 - **`ex02` (`mcp` + `BENCH.md`)**: Copies regular files preserving permissions, rejects same-file / hard-link copies (`st_dev` + `st_ino`), cleans up on failure, and benchmarks buffer sizes (64 B to 1 MiB) using `strace -c`.
 - **`ex03` (`mtail`)**: Reverse block-by-block reading with `lseek` for instant lookup on multi-GiB files, plus a circular buffer fallback for non-seekable streams (pipes).
-- **`ex04` (`mls`)**: Directory listing with `-a` and `-l` matching `LC_ALL=C ls -l` (special permission bits `s/S/t/T`, symlinks via `lstat`/`readlink`, aligned columns, custom sorting, and 1 KiB block totals).
+- **`ex04` (`mls`)**: Directory listing with `-a` and `-l` matching `LC_ALL=C ls -l` (special permission bits `s/S/t/T`, symlinks via `lstat`/`readlink`, aligned columns, sorting, and 1 KiB block totals).
 
 ### `02-procs` — Processes, Pipes & Signals *(in progress)*
 - **`ex00` (`family`)**: Spawning and reaping child processes with `fork` and `waitpid`, plus zombie/subreaper analysis.
@@ -59,7 +59,7 @@ I have recently added to this repository an automated verification suite in [`te
 
 ---
 
-## Environment & Engineering Standards
+## Environment ##
 
 - **Phase 1 (POSIX):** Native Linux, WSL2, or VM with `gcc`/`clang`, `make`, `valgrind`, `strace`.
 - **Phase 2 (Kernel):** Dedicated VM (QEMU/KVM, VirtualBox, or UTM) with kernel headers.

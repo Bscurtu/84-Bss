@@ -32,6 +32,7 @@ void ef_error(int error, char *filename)
 	ef_putstr(filename);
 	write(2, ": ", 2);
 	ef_putstr(strerror(error));
+	write(2, "\n", 1);
 }
 
 int copy_fd(int fd, char *buffer, int buffer_size, int *returned, int *error)
@@ -39,21 +40,39 @@ int copy_fd(int fd, char *buffer, int buffer_size, int *returned, int *error)
     size_t n;
 	size_t wrote;
 	ssize_t return_value;
+	int finished = 0;
 
-    while ((return_value = read(fd, buffer, buffer_size)) > 0)
+    while (finished == 0)
     {
+		return_value = read(fd, buffer, buffer_size);
 		wrote = 0;
 		if (return_value < 0)
+		{
+			if (errno == EINTR)
+				continue ;
+			else
+				break ;
+		}
+		if (return_value == 0)
 			break ;
 		n = return_value;
+
 		while (wrote < n)
 		{
 			return_value = write(1, buffer + wrote, n - wrote);
 			if (return_value < 0)
 			{
-				*error = errno;
-				*returned = 1;
-				return (-1);
+				if (errno == EINTR)
+				{
+					return_value = 0;
+					continue ;
+				}
+				else
+				{
+					*error = errno;
+					*returned = 1;
+					return (-1);
+				}
 			}
 			wrote += return_value;
 		}
@@ -104,19 +123,13 @@ int main(int argc, char **argv)
 	int buffer_size = 100;
 	char buffer[buffer_size];
 	int	returned;
-	int	readed;
+	int error;
 
 	index = 1;
 	returned = 0;
 	if (argc < 2)
 	{
-		readed = 1;
-		while (readed > 0)
-		{
-			readed = read(0, buffer, buffer_size);
-			if (readed > 0)
-				write(1, &buffer, readed);
-		}
+		copy_fd(0, buffer, buffer_size, &returned, &error);
 	}
 	else
 		ef_fileIteration(index, argc, argv, &returned);

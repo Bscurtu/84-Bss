@@ -23,10 +23,12 @@ int print_lines(int fd, off_t offset)
     while (readed > 0)
     {
         readed = read(fd, buffer, 4096);
+		if (readed < 0)
+			return (-1);
         wrote = 0;
         while (wrote < readed)
         {
- 			returned += write(1, buffer + wrote, readed);
+			returned = write(1, buffer + wrote, readed - wrote);
 			if (returned < 0)
 				return (-1);
 			wrote += returned;

@@ -4,8 +4,22 @@
 int ef_contains(const char *str1, char str2)
 {
     int i;
-    for (i = 0; str1[i] && str1[i] != str2; i++){};
-    return (str1[i] == str2 ? 1 : 0);
+	int return_value = 0;
+
+	if (str1[0] != '-')
+		return (-1);
+
+	for (i = 0; str1[i]; i++)
+	{
+		if (str1[i] == str2 && return_value != -1)
+			return_value = 1;
+		if (str1[i] != '-' && str1[i] != 'l' && str1[i] != 'a')
+		{
+			return_value = -1;
+			continue ;
+		}
+	}
+    return (return_value);
 }
 
 int ef_strlen(const char *str)

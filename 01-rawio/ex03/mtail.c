@@ -26,19 +26,17 @@ int main(int ac, char **av)
     int fd;
     int result = 0;
 
-	if (ac == 1)
-		return (1);
     parse_args(ac, av, &n_lines, &file_index);
     if (n_lines < 0)
-        return (1);
-
+		return (1);
+	if (n_lines == 0)
+		return (0);
     fd = open_input(av[file_index]);
     if (fd < 0)
     {
     	print_error();
         return (1);
     }
-
     if (lseek(fd, 0, SEEK_CUR) == -1)
     {
         if (errno == ESPIPE)

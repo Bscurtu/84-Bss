@@ -44,7 +44,7 @@ Exit status is `0` only if every evaluated exercise is OK, so it integrates dire
 
 | Project | Key Checks |
 |---|---|
-| `rawio` | Makefile flags, relink, forbidden `stdio`/`qsort` symbols (via `nm`), exact diff against `cat`/`tail`/`ls`, partial writes, 20 MiB files, `mtail` on a 16 GiB sparse file in < 0.5 s, multi-block output (> 4096 B), hard links, permissions, Valgrind with `--track-fds` (including error paths) |
+| `rawio` | Makefile flags, relink, forbidden `stdio` symbols (via `nm`), exact diff against `cat`/`tail`/`ls`, partial writes, 20 MiB files, `mtail` on a 16 GiB sparse file in < 0.5 s, multi-block output (> 4096 B), hard links, permissions, Valgrind with `--track-fds` (including error paths) |
 | `procs` | Exit codes 126/127/128+n, `PATH` resolution, forbidden `exec*p`, 301-process pipelines, leaked FDs, `yes \| head`, bursts of 300 signals, zombies, Ctrl+Z / Ctrl+C in a PTY |
 | `psh` | 60 cases compared against `bash --posix` (stdout, exit code, stderr), same corpus under ASan/UBSan, Ctrl+C / Ctrl+\\ / Ctrl+D in a PTY, `&`, Ctrl+Z, `jobs`, `bg`, `fg`, "Done", `termios` restoration |
 | `ring0` | Warning-free build, `checkpatch.pl`, `modinfo`, 300 `insmod`/`rmmod` cycles, out-of-range parameters rejected, 2,000 concurrent `/proc` reads, clean kernel log |

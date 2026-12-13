@@ -113,13 +113,18 @@ int check_buffer(char **argv, int *argvPos, int *bufferSize)
     return (1);
 }
 
-int check_inputs(int argc)
+int check_inputs(int argc, char **argv)
 {
     if (argc != 3 && argc != 5)
     {
-        write(1, "Invalid number of arguments\n", 29);
+        write(2, "Invalid number of arguments\n", 29);
         return (0);
     }
+	else if (argc == 5)
+	{
+		if (strcmp("-b", argv[1]) != 0)
+			return (0);
+	}
     return (1);
 }
 
@@ -147,7 +152,7 @@ int main(int argc, char **argv)
     bufferSize = -1;
     argvPos = 1;
 	return_value = 0;
-    if (check_inputs(argc) == 0)
+    if (check_inputs(argc, argv) == 0)
         return (1);
     if (check_buffer(argv, &argvPos, &bufferSize) == 0)
         return (1);
@@ -160,7 +165,11 @@ int main(int argc, char **argv)
     argvPos++;
     if (stat(argv[argvPos], &to) >= 0)
         if (check_stat(&from, &to) == 1)
-            return (error_handler("Input files are the same file or hardlinks\n"));
+        {
+			close(readFd);
+    		write(1, "Input files are the same file or hardlinks\n", 43);
+    		return (1);
+		}
 
     mode_t mode = from.st_mode & 07777;
     if ((writeFd = open(argv[argvPos], O_WRONLY | O_TRUNC, mode)) < 0)
@@ -169,10 +178,16 @@ int main(int argc, char **argv)
 		{
 			writeFd = open(argv[argvPos], O_CREAT | O_WRONLY | O_TRUNC, mode);
 			if (writeFd < 0)
+			{
+				close(readFd);
 				return (error_handler(strerror(errno)));
+			}
 		}
 		else
+		{
+			close(readFd);
 			return (error_handler(strerror(errno)));
+		}
 	}
 	else
 		hasto_unlink = 0;
