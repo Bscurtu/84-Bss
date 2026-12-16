@@ -1,25 +1,27 @@
 
 #include "pipeline.h"
 
-int main(int ac, char **av)
+int main(int ac, char **av, char **ev)
 {
 	char **this_command;
 	pid_t pid;
+	pid_t child_pid[ac];
 	int	pipe_fd[2];
 	int	before_fd = -1;
 	int j = 0;
+	int i;
 
 	pid = getpid();
-	for (int i = 1; i < ac; i++)
+	for (i = 1; i < ac; i++)
 	{
 		this_command = ft_split(av[i], ' ');
 		for (j = 0; this_command[j] != NULL; j++) {};
 		pipe(pipe_fd);
 		pid = fork();
-		
+		child_pid[i] = pid;
 		if (pid == 0)
 		{
-			run_command(this_command, pipe_fd, before_fd, i == ac - 1, i == 1);
+			run_command(this_command, pipe_fd, before_fd, i == ac - 1, i == 1, ev);
 			for (; j >= 0; j--)
 				free(this_command[j]);
 			free(this_command);
@@ -30,16 +32,22 @@ int main(int ac, char **av)
 			for (; j >= 0; j--)
 				free(this_command[j]);
 			free(this_command);
-			
 			close(pipe_fd[1]);
 			if (before_fd != -1)
 				close(before_fd);
 			before_fd = pipe_fd[0];
 		}
 	}
-	while (wait(NULL) > 0);
-	close(pipe_fd[0]);
-	close(pipe_fd[1]);
+	for (i--; i > 0; i--)
+	{
+		if (i == ac - 1)
+			wait4(child_pid[i], &j, 0, NULL);
+		else
+			wait4(child_pid[i], NULL, 0, NULL);
+	}
 	close(before_fd);
-	return (0);
+	if (WEXITSTATUS(j) == 1)
+		return (WEXITSTATUS(j));
+	else
+		return (0);
 }

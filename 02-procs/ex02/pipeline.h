@@ -18,4 +18,4 @@
 
 char	**ft_split(char const *s, char c);
 char	*ft_strjoin(char const *s1, char const *s2);
-int run_command(char **command, int pipe_fd[2], int before_fd, int is_last, int is_first);
+int run_command(char **command, int pipe_fd[2], int before_fd, int is_last, int is_first, char **ev);

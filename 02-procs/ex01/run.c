@@ -33,9 +33,11 @@ static int print_command(int returned, struct rusage resources)
 		else
 		{
 			printf("[run] %s\n", strerror(WEXITSTATUS(returned)));
+			if (WEXITSTATUS(returned) == 1)
+				return (126);
 			if (WEXITSTATUS(returned) == 2)
 				return (127);
-			if (WEXITSTATUS(returned) == 8)
+			if (WEXITSTATUS(returned) == 13)
 				return (126);
 			else
 				return (WEXITSTATUS(returned));
@@ -50,7 +52,7 @@ static int print_command(int returned, struct rusage resources)
 	return (0);
 }
 
-static int run_command(char **command, int ac, char **av)
+static int run_command(char **command, int ac, char **av, char **ev)
 {
 	char	*d_path;
 	char	*tmp;
@@ -65,7 +67,7 @@ static int run_command(char **command, int ac, char **av)
 	{
 		if (is_search(av[1]) == 0)
 		{
-			execve(av[1], command, NULL);
+			execve(av[1], command, ev);
 			exit(errno);
 		}
 		else
@@ -79,7 +81,7 @@ static int run_command(char **command, int ac, char **av)
 			{
 				tmp = ft_strjoin("/", av[1]);
 				d_path = ft_strjoin(path_list[i], tmp);
-				if (execve(d_path, command, NULL) == -1)
+				if (execve(d_path, command, ev) == -1)
 					value = errno;
 				free(path_list[i]);
 				free(tmp);
@@ -94,11 +96,11 @@ static int run_command(char **command, int ac, char **av)
 	return (print_command(returned, resources));
 }
 
-int main(int ac, char **av)
+int main(int ac, char **av, char **ev)
 {
 	char	*command[ac];
 
 	if (ac <= 1)
 		return (1);
-	return(run_command(command, ac, av));
+	return(run_command(command, ac, av, ev));
 }

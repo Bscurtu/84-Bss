@@ -6,7 +6,7 @@ SEG_F = seg_fault.c
 
 COMPILER = cc
 
-CFLAGS= -Wall -Wextra -Werror
+CFLAGS= -Wall -Wextra -Werror -std=c17 -D_DEFAULT_SOURCE
 
 all: $(NAME)
 $(NAME): $(OBJS:.c=.o)
