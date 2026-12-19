@@ -61,6 +61,10 @@ I have recently added to this repository an automated verification suite in [`te
 
 ## Environment ##
 
-- **Phase 1 (POSIX):** Native Linux, WSL2, or VM with `gcc`/`clang`, `make`, `valgrind`, `strace`.
-- **Phase 2 (Kernel):** Dedicated VM (QEMU/KVM, VirtualBox, or UTM) with kernel headers.
+- **Phase 1 (POSIX):** WSL2 in Windows 11, with `gcc`/`clang`, `make`, `valgrind`, `strace`.
+- **Phase 2 (Kernel):** Dedicated VM (QEMU/KVM, VirtualBox, or UTM) with kernel headers (to be decided).
 - **Phase 3 (eBPF / Rust):** Linux kernel ≥ 5.15 with BTF enabled, `clang`, `llvm`, `libbpf-dev`, `bpftool`, and `rustup`.
+
+## What is OFS folder?
+While doing these projects I noticed that, while they are deep and interesting, I'm missing related topics. The main one is C-Make, and thats the excuse of doing the folder.
+PD: OFD -> Out oF Scope (just because OOS is not as cool).
