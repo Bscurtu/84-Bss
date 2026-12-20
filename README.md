@@ -65,6 +65,22 @@ I have recently added to this repository an automated verification suite in [`te
 - **Phase 2 (Kernel):** Dedicated VM (QEMU/KVM, VirtualBox, or UTM) with kernel headers (to be decided).
 - **Phase 3 (eBPF / Rust):** Linux kernel ≥ 5.15 with BTF enabled, `clang`, `llvm`, `libbpf-dev`, `bpftool`, and `rustup`.
 
-## What is OFS folder?
+## What is OFS folder? ##
 While doing these projects I noticed that, while they are deep and interesting, I'm missing related topics. The main one is C-Make, and thats the excuse of doing the folder.
-PD: OFD -> Out oF Scope (just because OOS is not as cool).
+I will be adding parts every time one comes up.
+PD: OFS -> Out oF Scope (just because OOS is not as cool).
+
+### Index: ###
+>1. CMake
+>2. Linux kernel coding style
+>3. Improve in binary operations
+>4. Page faults and, can coding differently change how many the program suffers?
+
+### Why Cmake ###
+CMake is a tool to generate the "building" files for more platforms. It can work in lots of platforms to ensure your code is protable, and as this comment states:
+``CMake itself also provides some nice features like dependency detection, library interface management, or integration with CTest, CDash and CPack.``
+
+### Linux Kernel coding style ###
+In these proyects I've used my own coding style, I feel confortable with it but I will try to add standard features to make it more readable and easier to understand. There seems to be some disagrement in the coding styles:
+> **From: kernel newbies:**
+>First off, I'd suggest printing out a copy of the GNU coding standards, and NOT read it. Burn them, it's a great symbolic gesture.
