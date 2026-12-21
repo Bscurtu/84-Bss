@@ -17,7 +17,10 @@ int run_command(char **command, int pipe_fd[2], int before_fd, int is_last, int 
 	char	*d_path;
 	char	*tmp;
 	char	**path_list;
+	int		mode = 0;
 
+	mode |= F_OK;
+	mode |= X_OK;
 	if (is_first == 1 && is_last == 1)
 	{}
 	else if (is_first == 1)
@@ -45,16 +48,18 @@ int run_command(char **command, int pipe_fd[2], int before_fd, int is_last, int 
 	{
 		int value = 0;
 		path_list = ft_split(getenv("PATH"), ':');
-
-		if (path_list == ev){}
-
+		if (path_list == NULL)
+			return (2);
 		for (int i = 0; path_list[i]; i++)
 		{
 			tmp = ft_strjoin("/", command[0]);
 			d_path = ft_strjoin(path_list[i], tmp);
 
-			if (execve(d_path, command, ev) == -1)
+			if (access(d_path, mode) == -1)
 				value = errno;
+			else
+				if (execve(d_path, command, ev) == -1)
+					value = errno;
 			free(path_list[i]);
 			free(tmp);
 			free(d_path);

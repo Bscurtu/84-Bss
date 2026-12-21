@@ -66,9 +66,11 @@ static char	*allocate_word(char const *s, char c)
 	return (word);
 }
 
-static void	*helper(char const *s, int *words, char ***split, char c)
+static void	*count_and_malloc(char const *s, int *words, char ***split, char c)
 {
 	if (!s)
+		return (NULL);
+	else if (!s[0])
 		return (NULL);
 	*words = count_words(s, c);
 	*split = malloc(sizeof(char *) * (*words + 1));
@@ -83,7 +85,7 @@ char	**ft_split(char const *s, char c)
 	int		words;
 	int		i;
 
-	if (helper(s, &words, &split, c) == NULL)
+	if (count_and_malloc(s, &words, &split, c) == NULL)
 		return (NULL);
 	i = 0;
 	while (i < words)

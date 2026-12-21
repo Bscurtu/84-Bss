@@ -77,3 +77,13 @@ So it is a little tricky, what it means with the first point 1 is this:
 On linux it automatically gets this -> execve("/usr/bin/ls", ["ls"], NULL) to -> execve("/usr/bin/ls", ["ls"], {NULL})
 but in other systems it does not, an example is MAC.
 I was really curious why do we have **envp as well as environ, it seems its for getting a child or process another enviroment.
+
+### New discover while changing run ###
+strace -e inject=clone:error=EAGAIN:when=3
+You can select a syscall to fail, I found it quite useful for fork (and also future mallocs) because they do not fail commonly, at least by personal experience they don't.
+
+### Procs state ###
+Right now I am really proud of being able to do and understand these topics, however, when maintaining the code I realised that this part of Linux kernel coding style was not respected:
+>The maximum length of a function is inversely proportional to the complexity and indentation level of that function. So, if you have a conceptually simple function that is just one long (but simple) case-statement, where you have to do lots of small things for a lot of different cases, it’s OK to have a longer function.
+
+In the near future the code will be refactorized.

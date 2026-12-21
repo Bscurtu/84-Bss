@@ -1,6 +1,16 @@
 
 #include "pipeline.h"
 
+int free_and_return(char **this_command, int j, int pipe_fd0, int pipe_fd1)
+{
+	for (; j >= 0; j--)
+		free(this_command[j]);
+	free(this_command);
+	close(pipe_fd0);
+	close(pipe_fd1);
+	return (-1);
+}
+
 int main(int ac, char **av, char **ev)
 {
 	char **this_command;
@@ -18,6 +28,8 @@ int main(int ac, char **av, char **ev)
 		for (j = 0; this_command[j] != NULL; j++) {};
 		pipe(pipe_fd);
 		pid = fork();
+		if (pid < 0)
+			return (free_and_return(this_command, j, pipe_fd[0], pipe_fd[1]));
 		child_pid[i] = pid;
 		if (pid == 0)
 		{
@@ -46,7 +58,7 @@ int main(int ac, char **av, char **ev)
 			wait4(child_pid[i], NULL, 0, NULL);
 	}
 	close(before_fd);
-	if (WEXITSTATUS(j) == 1)
+	if (WIFEXITED(j))
 		return (WEXITSTATUS(j));
 	else
 		return (0);
