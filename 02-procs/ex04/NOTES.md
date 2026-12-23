@@ -47,3 +47,9 @@ Set the proccess group id of the terminal associated with fd
 
 ### isatty(fd) ###
 Tests if fd is a terminal or not (return 1 true 0 false).
+
+## Sanitizers ##
+After an invalid free error (easy to fix), I was checking if the compiler had a way to check if there is any valgrind alternative with more detailed output.
+Sanitazers are compiler owned, and cc (which in my pc is gcc, but I still use cc to make it compatible with others easily), seems to not have a memory sanitizer, but it has address and undefined.
+The details are easy to read and understand compared to valgrind.
+I added the sanitizers to the makefile, improved it and fixed the edge case with the invalid free().

@@ -1,7 +1,7 @@
 
 #include "pgdemo.h"
 
-static char *concat_path_command(const char *command, char *path, off_t start, 
+static char *concat_path_command(const char *command, char *path, off_t start,
 	off_t *offset)
 {
 	size_t command_size = strlen(command);
@@ -40,6 +40,22 @@ static int is_search(const char *command)
 	return (0);
 }
 
+static char *strcopy(char *str)
+{
+	int i;
+	char *new_str;
+
+	for (i = 0; str[i]; i++){};
+
+	new_str = malloc(i + 1);
+	if (!new_str)
+		return (NULL);
+	for (i = 0; str[i]; i++)
+		new_str[i] = str[i];
+	new_str[i] = 0;
+	return (new_str);
+}
+
 char *full_path(char *command)
 {
 	char *path;
@@ -57,7 +73,7 @@ char *full_path(char *command)
 	{
 		if (access(command, X_OK) < 0)
 			return (NULL);
-		return (command);
+		return (strcopy(command));
 	}
 	while (1)
 	{

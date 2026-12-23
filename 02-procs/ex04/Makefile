@@ -1,18 +1,24 @@
-
 NAME = pgdemo
 
-OBJS = pgdemo.c arguments.c command.c
+SRCS = pgdemo.c arguments.c command.c
+OBJS = $(SRCS:.c=.o)
 
 CC = cc
-CFLAGS = -Werror -Wextra -Wall -std=c17 -D_DEFAULT_SOURCE
+SANITIZERS = -fsanitize=address,undefined
+CFLAGS = -Werror -Wextra -Wall -std=c17 -D_DEFAULT_SOURCE -g $(SANITIZERS)
+LDFLAGS = $(SANITIZERS)
 
 all: $(NAME)
-$(NAME): $(OBJS:.c=.o)
+
+$(NAME): $(OBJS)
+	$(CC) $(CFLAGS) $(OBJS) -o $(NAME) $(LDFLAGS)
 
 clean:
-	$(RM) *.o
+	$(RM) $(OBJS)
+
 fclean: clean
-	rm $(NAME) $(OTHER)
+	$(RM) $(NAME) $(OTHER)
+
 re: fclean all
 
 .PHONY: all clean fclean re

@@ -13,6 +13,8 @@ void free_all(char **command_av, ssize_t i)
 char **arguments(int ac, char **av)
 {
 	char **command_av = malloc(sizeof(char *) * (ac));
+	if (command_av == NULL)
+		return (NULL);
 	size_t j;
 	ssize_t i;
 
@@ -20,7 +22,7 @@ char **arguments(int ac, char **av)
 	{
 		for (j = 0; av[i + 1][j]; j++){}
 		command_av[i] = malloc(j + 1);
-		if (!command_av)
+		if (!command_av[i])
 		{
 			free_all(command_av, i);
 			return (NULL);
