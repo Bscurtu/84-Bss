@@ -1,0 +1,49 @@
+
+# pgdemo #
+I already have a simple but working version of pgdemo, however, after changing run and other parts of procs I prefer to redo it.
+This first upload is a clean first part that constructs the command and arguments.
+Once pgdemo is ready with well done and clean code, run and pipeline will be changed with the same philosophy.
+
+The output right now is:
+>**full_command_path** \
+>\> *av_command[0]*\
+>\> *av_command(1)*\
+...
+
+Example of running **"./pgdemo ls -Rl ../"**
+> /usr/bin/ls\
+> \>ls \
+> \>-Rl \
+> \>../
+
+Note that the code is implementing things from Linux Kernel Coding Style like limiting each line to 80 characters. But, I am not confortable with the brackets use of this style, the use of:
+> if (x)\
+>{\
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Do_that()\
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Do_other()\
+>}
+
+is way simpler to read than:
+> if (x){\
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Do_that()\
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Do_other()\
+>}
+
+Keeping an empty line between instructions and the if makes it clear in a fast glance what line is the if in. And the GNU coding standard does it like I do.
+
+## Types of id: ##
+
+### Setpgid(pid, pgid) ###
+It sets the pgid (process group id) of the process "pid" to pgid.
+
+### getpgid(pid) ###
+Gets the pgid of the pid, if pid is 0 gets the current proccess.
+
+### tcgetpgrp(fd) ###
+Gets the proccess group id of the terminal associated with fd
+
+### tcsetpgrp(fd, pgrp) ###
+Set the proccess group id of the terminal associated with fd
+
+### isatty(fd) ###
+Tests if fd is a terminal or not (return 1 true 0 false).
