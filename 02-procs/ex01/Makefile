@@ -1,24 +1,25 @@
 
 NAME = run
 
-OBJS = run.c ft_strjoin.c ft_split.c
-SEG_F = seg_fault.c
+SRCS = run.c arguments.c command.c
+OBJS = $(SRCS:.c=.o)
 
-COMPILER = cc
-
-CFLAGS= -Wall -Wextra -Werror -std=c17 -D_DEFAULT_SOURCE
+CC = cc
+SANITIZERS = -fsanitize=address,undefined
+CFLAGS = -Werror -Wextra -Wall -std=c17 -D_DEFAULT_SOURCE -g $(SANITIZERS)
+LDFLAGS = $(SANITIZERS)
 
 all: $(NAME)
-$(NAME): $(OBJS:.c=.o)
 
+$(NAME): $(OBJS)
+	$(CC) $(CFLAGS) $(OBJS) -o $(NAME) $(LDFLAGS)
 
 clean:
-	$(RM) *.o
-fclean: clean
-	rm $(NAME) $(OTHER) seg_fault
-re: fclean all
+	$(RM) $(OBJS)
 
-seg_fault: $(OTHER)
-$(OTHER): $(OTHER:.c=.o)
+fclean: clean
+	$(RM) $(NAME) $(OTHER)
+
+re: fclean all
 
 .PHONY: all clean fclean re

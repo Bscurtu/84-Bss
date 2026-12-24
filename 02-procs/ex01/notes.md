@@ -27,3 +27,4 @@ https://www.reddit.com/r/linux/comments/194ca3/ls_and_valgrind_academic_question
 >3. In the print_command part, changes from literal numbers to EACCES and other macros.
 >4. Checking with access not only execve.
 >5. Checking if fork() worked properly.
+>6. Last change (24/12/2026) -> Redo with pgdemo strategy, simpler, cleaner and safer. Also I removed the segfault part

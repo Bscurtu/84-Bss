@@ -1,18 +1,24 @@
+NAME = pgdemo
 
-NAME = family
+SRCS = family.c
+OBJS = $(SRCS:.c=.o)
 
-OBJS = family.c
-
-COMPILER = cc
-
-CFLAGS= -Wall -Wextra -Werror -std=c17 -D_DEFAULT_SOURCE
+CC = cc
+SANITIZERS = -fsanitize=address,undefined
+CFLAGS = -Werror -Wextra -Wall -std=c17 -D_DEFAULT_SOURCE -g $(SANITIZERS)
+LDFLAGS = $(SANITIZERS)
 
 all: $(NAME)
-$(NAME): $(OBJS:.c=.o)
+
+$(NAME): $(OBJS)
+	$(CC) $(CFLAGS) $(OBJS) -o $(NAME) $(LDFLAGS)
+
 clean:
-	$(RM) *.o
+	$(RM) $(OBJS)
+
 fclean: clean
-	rm $(NAME)
+	$(RM) $(NAME) $(OTHER)
+
 re: fclean all
 
 .PHONY: all clean fclean re
