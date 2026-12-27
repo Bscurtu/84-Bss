@@ -87,3 +87,8 @@ CMake is a tool to generate the "building" files for more platforms. It can work
 In these proyects I've used my own coding style, I feel confortable with it but I will try to add standard features to make it more readable and easier to understand. There seems to be some disagrement in the coding styles:
 > **From: kernel newbies:**
 >First off, I'd suggest printing out a copy of the GNU coding standards, and NOT read it. Burn them, it's a great symbolic gesture.
+
+## Gitattributes ##
+Just after uploading pgdemo I looked to github, to see how the repo looked. I have seen before that GitHub stated the repo as mainly Python. I did not care, but after seeing it today and a little search was done, I discovered that you can just set folders and also specific files to not be detected: \
+Source: https://github.com/orgs/community/discussions/23333 & https://dev.to/katkelly/changing-your-repo-s-language-in-github-5gjo
+So I added this: `tests/** linguist-vendored` to de .gitattributes, I hope it works, I have never used it before.
