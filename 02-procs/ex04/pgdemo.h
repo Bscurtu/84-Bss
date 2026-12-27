@@ -14,4 +14,7 @@
 
 	char *full_path(char *command);
 	char **arguments(int ac, char **av);
+	int run_child(char *full_command, char **command_av, char *ev[]);
+	void set_signals(struct sigaction *st_signal, int father);
+	void deset_signals(struct sigaction *st_signal, int father);
 #endif

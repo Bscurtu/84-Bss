@@ -87,3 +87,8 @@ Right now I am really proud of being able to do and understand these topics, how
 >The maximum length of a function is inversely proportional to the complexity and indentation level of that function. So, if you have a conceptually simple function that is just one long (but simple) case-statement, where you have to do lots of small things for a lot of different cases, it’s OK to have a longer function.
 
 In the near future the code will be refactorized.
+
+## Finishing procs ##
+Procs has been almost finished (some refactoring and edge cases are still not fully done). However, today 27/12/2026 is the day that I finished pgdemo.
+This has been a really interesting topic, compared to rawio which I knew before how it mostly work (safe read and write were not taught in Uni or 42, but these are easy to understand). Procs gave me an inside view of how the terminal launches and handles programs, it needs to be flawle	ss because one problem can get to a snowball going downhill and making everything stop.
+I'll give PSH an overview, but I won't start until middle/late January because of university exams, procs helped me to distract myself when I spent lots of hours studing, but PSH will be very complex to do while having the finals. Maybe I will continue with some OFS.

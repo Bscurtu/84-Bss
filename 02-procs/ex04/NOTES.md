@@ -53,3 +53,9 @@ After an invalid free error (easy to fix), I was checking if the compiler had a 
 Sanitazers are compiler owned, and cc (which in my pc is gcc, but I still use cc to make it compatible with others easily), seems to not have a memory sanitizer, but it has address and undefined.
 The details are easy to read and understand compared to valgrind.
 I added the sanitizers to the makefile, improved it and fixed the edge case with the invalid free().
+
+## Version 2 ##
+The foundations of pgdemo are the execution of commands, so I started doing a strong first part (the first commit).
+Then the new challenge started, understanding the terminal and how a child and father play ping pong with the ownership.
+First is to set the signals, I could do a little function with an int to check if it is set or deset, however, as in most difficult parts of the roadmap, I prefer something with a little more lines than something harder to understand.
+The hardest part of pgdemo whas using correctly 'tcsetpgrp()' in both father and child.

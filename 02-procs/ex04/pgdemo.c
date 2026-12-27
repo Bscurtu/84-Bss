@@ -4,17 +4,15 @@
 static void free_av(char **command_av)
 {
 	for (size_t i = 0; command_av[i]; i++)
-	{
-		printf(">%s\n", command_av[i]);
 		free(command_av[i]);
-	}
 	free(command_av);
 }
 
-int main(int ac, char **av)
+int main(int ac, char **av, char *ev[])
 {
 	char *full_command;
 	char **command_av;
+	int returned;
 
 	if (ac < 2)
 		return (1);
@@ -28,8 +26,8 @@ int main(int ac, char **av)
 		free(full_command);
 		return (1);
 	}
-	printf("%s\n", full_command);
+	returned = run_child(full_command, command_av, ev);
 	free(full_command);
 	free_av(command_av);
-	return (0);
+	return (returned);
 }

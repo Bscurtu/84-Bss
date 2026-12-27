@@ -11,12 +11,14 @@ Each module follows its specification in [`subject/en/`](./subject/en) (English)
 | # | Project | Phase | Key Concepts | Status |
 |---|---|---|---|---|
 | 01 | [`01-rawio`](./01-rawio) | 1 · POSIX | Syscalls (`open`, `read`, `write`, `lseek`, `lstat`), file descriptors, partial writes, `strace`, buffering | ✅ Tested and ready |
-| 02 | [`02-procs`](./02-procs) | 1 · POSIX | `fork`, `execve`, `wait4`, `PATH` resolution, pipelines, signals (`sigaction`), process groups | 🚧 In progress (`ex00`–`ex02`) |
+| 02 | [`02-procs`](./02-procs) | 1 · POSIX | `fork`, `execve`, `wait4`, `PATH` resolution, pipelines, signals (`sigaction`), process groups | ⚠️ Happy finished |
 | 03 | `03-psh` | 1 · POSIX | Full POSIX shell: parser, pipelines, redirections, signals, job control (`tcsetpgrp`) | ⏳ Planned |
 | 04 | `04-ring0` | 2 · Kernel | VM workflow, first LKM, module parameters, `/proc`, kernel oops analysis | ⏳ Planned |
 | 05 | `05-ringdev` | 2 · Kernel | Character device driver, `copy_to_user`, concurrency, wait queues, `poll`, `ioctl` | ⏳ Planned |
 | 06 | `06-pktwatch` | 3 · eBPF | `libbpf`, CO-RE, kprobes/fentry, BPF maps, verifier, per-process network accounting | ⏳ Planned |
 | 07 | `07-rhttpd` | 3 · Rust | Ownership, concurrency, robust HTTP parser, `#![forbid(unsafe_code)]`, fuzzing & hardening | ⏳ Planned |
+
+* `Happy finished` means that all the test are OK, but some edge cases can be added and code improved
 
 ---
 
@@ -30,11 +32,12 @@ Minimal reimplementations of classic Unix utilities in pure C **without `stdio.h
 - **`ex03` (`mtail`)**: Reverse block-by-block reading with `lseek` for instant lookup on multi-GiB files, plus a circular buffer fallback for non-seekable streams (pipes).
 - **`ex04` (`mls`)**: Directory listing with `-a` and `-l` matching `LC_ALL=C ls -l` (special permission bits `s/S/t/T`, symlinks via `lstat`/`readlink`, aligned columns, sorting, and 1 KiB block totals).
 
-### `02-procs` — Processes, Pipes & Signals *(in progress)*
+### `02-procs` — Processes, Pipes & Signals
 - **`ex00` (`family`)**: Spawning and reaping child processes with `fork` and `waitpid`, plus zombie/subreaper analysis.
 - **`ex01` (`run`)**: Manual `PATH` resolution, `execve`, exit/signal status decoding, and resource usage via `wait4`.
 - **`ex02` (`pipeline`)**: Chaining N commands with `pipe` and `dup2`.
-- **`ex03` (`sigtour`)** & **`ex04` (`pgdemo`)**: *In progress*.
+- **`ex03` (`sigtour`)**: Signal handler with `sigaction`
+- **`ex04` (`pgdemo`)**: Simple job control, with terminal ownership between father and child.
 
 ---
 

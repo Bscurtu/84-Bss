@@ -1,6 +1,6 @@
 NAME = pgdemo
 
-SRCS = pgdemo.c arguments.c command.c
+SRCS = pgdemo.c arguments.c command.c signal.c run_child.c
 OBJS = $(SRCS:.c=.o)
 
 CC = cc
